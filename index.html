@@ -20,10 +20,11 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="light.css">
 <style>
-.hero { position: relative; overflow: hidden; background: #000; color: var(--cream); min-height: min(860px, 100svh); display: flex; flex-direction: column; }
-.hero > img { position: absolute; right: -7%; top: 0; width: 84%; max-width: none; height: 100%; object-fit: cover; object-position: 60% 55%; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #000 20%, rgba(0,0,0,0) 40%), radial-gradient(42% 30% at 86% 0%, #000 45%, rgba(0,0,0,0) 100%); }
-.hero svg { position: absolute; z-index: 1; left: 69.6%; top: 63.5%; width: 1180px; height: 1180px; margin: -590px 0 0 -590px; fill: none; stroke: var(--light); }
+.hero { position: relative; overflow: hidden; background: var(--deep); color: var(--cream); min-height: min(860px, 100svh); display: flex; flex-direction: column; }
+.hero > img { position: absolute; right: -7%; top: 0; width: 84%; max-width: none; height: 100%; object-fit: cover; object-position: 60% 55%; mix-blend-mode: lighten; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #0a3521 0%, #06261b 22%, rgba(4,24,15,0) 44%), radial-gradient(42% 30% at 86% 0%, var(--deep) 45%, rgba(4,24,15,0) 100%); }
+.hero svg { position: absolute; z-index: 1; left: 69.6%; top: 63.5%; width: 1180px; height: 1180px; margin: -590px 0 0 -590px; fill: none; stroke: var(--sprout); }
+.hero svg circle:first-child { stroke: var(--light); }
 .hero svg circle { transform-origin: center; animation: call 7s ease-in-out infinite; }
 .hero svg circle:nth-child(2) { animation-delay: .5s; } .hero svg circle:nth-child(3) { animation-delay: 1s; }
 @keyframes call { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
@@ -32,7 +33,7 @@
 .say { margin-block: auto; padding: 40px 0 100px; }
 .say > div { max-width: 590px; display: grid; gap: 26px; }
 .say h1 { font-size: clamp(3rem, 6.1vw, 5.5rem); line-height: 1; letter-spacing: -.03em; }
-.say h1 span { display: block; color: var(--light); font-weight: 400; }
+.say h1 span { display: block; color: var(--sprout); font-weight: 400; }
 .say p { font-size: 1.35rem; line-height: 1.5; }
 .go { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
 .say .free { font-size: 1rem; color: var(--onforest); }
@@ -44,22 +45,24 @@
 .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,24,15,.96) 0%, rgba(4,24,15,.72) 34%, rgba(4,24,15,0) 68%); }
 .tile div { position: relative; z-index: 1; padding: 22px 24px; }
 .tile .state { display: inline-block; background: var(--cream); color: var(--forest); border-radius: 99px; padding: 4px 13px; font-size: .88rem; font-weight: 600; margin-bottom: 10px; }
-.tile .state.on { background: var(--light); }
+.tile .state.on { background: var(--leaf); color: #fff; }
+.tile .state.on::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--light); box-shadow: 0 0 8px var(--light); }
 /* the frame of a camera that has found something: it closes in on the animal you point at */
 .tile::before { content: ""; position: absolute; z-index: 1; inset: 16px; pointer-events: none; opacity: 0; transition: opacity .25s, inset .25s; background:
-  linear-gradient(var(--light) 0 0) 0 0 / 26px 3px, linear-gradient(var(--light) 0 0) 0 0 / 3px 26px, linear-gradient(var(--light) 0 0) 100% 0 / 26px 3px, linear-gradient(var(--light) 0 0) 100% 0 / 3px 26px,
-  linear-gradient(var(--light) 0 0) 0 100% / 26px 3px, linear-gradient(var(--light) 0 0) 0 100% / 3px 26px, linear-gradient(var(--light) 0 0) 100% 100% / 26px 3px, linear-gradient(var(--light) 0 0) 100% 100% / 3px 26px; background-repeat: no-repeat; }
+  linear-gradient(var(--sprout) 0 0) 0 0 / 26px 3px, linear-gradient(var(--sprout) 0 0) 0 0 / 3px 26px, linear-gradient(var(--sprout) 0 0) 100% 0 / 26px 3px, linear-gradient(var(--sprout) 0 0) 100% 0 / 3px 26px,
+  linear-gradient(var(--sprout) 0 0) 0 100% / 26px 3px, linear-gradient(var(--sprout) 0 0) 0 100% / 3px 26px, linear-gradient(var(--sprout) 0 0) 100% 100% / 26px 3px, linear-gradient(var(--sprout) 0 0) 100% 100% / 3px 26px; background-repeat: no-repeat; }
 .tile:hover::before, .tile.found::before { opacity: 1; inset: 12px; }
 @media (prefers-reduced-motion: reduce) { .tile::before { transition: none; } }
 .tile h3 { font-size: 1.65rem; line-height: 1.2; }
 .tile p { font-size: 1rem; line-height: 1.45; margin-top: 4px; }
 
-.listen { background: var(--sand); padding: clamp(72px, 8vw, 100px) 0 clamp(76px, 9vw, 110px); }
+.listen { background: linear-gradient(180deg, var(--forest), #0a3521); color: var(--cream); padding: clamp(72px, 8vw, 100px) 0 clamp(76px, 9vw, 110px); }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin: 50px 0 44px; }
-.three .card { display: flex; flex-direction: column; }
+.listen .label, .listen .head h2 span { color: var(--sprout); } .listen .head > p:not(.label), .listen .center small { color: var(--onforest); }
+.three .card { display: flex; flex-direction: column; color: var(--forest); border-color: transparent; }
 .three figure { margin: 0; position: relative; height: 230px; }
 .three figure img { width: 100%; height: 100%; object-fit: cover; }
-.three figcaption { position: absolute; left: 16px; top: 16px; background: var(--cream); border-radius: 99px; padding: 6px 14px; font-size: .88rem; line-height: 1.4; font-weight: 600; }
+.three figcaption { position: absolute; left: 16px; top: 16px; color: var(--forest); background: var(--cream); border-radius: 99px; padding: 6px 14px; font-size: .88rem; line-height: 1.4; font-weight: 600; }
 .three .words { padding: 26px 26px 28px; display: grid; gap: 12px; }
 .three h3 { font-size: 1.55rem; line-height: 1.2; }
 .three p { color: var(--soft); }
@@ -69,12 +72,12 @@
 .tests { padding: clamp(72px, 9vw, 110px) 0; }
 .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin: 50px 0 30px; }
 .numbers .card { padding: 32px 34px; }
-.numbers b { display: block; font: 600 3.1rem/1 var(--display); letter-spacing: -.02em; color: var(--teal); }
+.numbers b { display: block; font: 600 3.1rem/1 var(--display); letter-spacing: -.02em; color: var(--leaf); }
 .numbers h3 { font-size: 1.3rem; line-height: 1.3; margin: 14px 0 8px; }
 .numbers p { color: var(--soft); }
 .fine { max-width: 780px; margin: 0 auto; text-align: center; font-size: 1rem; color: var(--soft); }
 
-.read { background: var(--sand); padding: clamp(64px, 8vw, 96px) 0; }
+.read { background: var(--sage); padding: clamp(64px, 8vw, 96px) 0; }
 .story { display: grid; grid-template-columns: 1.15fr 1fr; text-decoration: none; color: inherit; }
 .story:hover { color: inherit; }
 .story img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
@@ -84,13 +87,13 @@
 
 .join { background: var(--forest); color: var(--cream); padding: clamp(72px, 9vw, 110px) 0; text-align: center; }
 .join h2 { font-size: clamp(2.1rem, 4.4vw, 3.15rem); line-height: 1.1; }
-.join h2 span { color: var(--light); }
+.join h2 span { color: var(--sprout); }
 .join p { max-width: 620px; margin: 22px auto 34px; color: var(--onforest); text-wrap: balance; }
 
 @media (max-width: 1000px) { .tiles { grid-template-columns: 1fr 1fr; } .three, .numbers { grid-template-columns: 1fr; } .three figure { height: 260px; } .story { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .hero > img { right: -30%; width: 165%; height: 58%; object-position: 50% 60%; }
-  .hero::before { background: linear-gradient(0deg, #000 46%, rgba(0,0,0,0) 72%); }
+  .hero::before { background: linear-gradient(0deg, #06261b 0%, var(--deep) 46%, rgba(4,24,15,0) 72%); }
   .hero svg { left: 62%; top: 34%; width: 720px; height: 720px; margin: -360px 0 0 -360px; }
   .say { margin-block: auto 0; padding: 46svh 0 44px; }
   .say p { font-size: 1.15rem; }
@@ -103,9 +106,9 @@
 <main id="top">
   <section class="hero">
     <img src="img/diadema.jpg" alt="A leaf-nosed bat in flight at night, its face and both wings in view" width="2000" height="1333" fetchpriority="high">
-    <svg viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="170" stroke-opacity=".42" stroke-width="1.6"/><circle cx="500" cy="500" r="285" stroke-opacity=".26" stroke-width="1.4"/><circle cx="500" cy="500" r="400" stroke-opacity=".15" stroke-width="1.2"/></svg>
+    <svg viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="170" stroke-opacity=".34" stroke-width="1.6"/><circle cx="500" cy="500" r="285" stroke-opacity=".26" stroke-width="1.4"/><circle cx="500" cy="500" r="400" stroke-opacity=".15" stroke-width="1.2"/></svg>
     <header class="top wrap">
-      <a class="mark" href="#top" aria-label="WildWard home"><img src="mark-dark.svg" alt="" width="1046" height="970">WildWard</a>
+      <a class="mark" href="#top" aria-label="WildWard home"><img src="mark.svg" alt="" width="1126" height="1056">WildWard</a>
       <a class="hide" href="#animals">Animals</a><a class="hide" href="#listen">Listen</a><a class="hide" href="#tests">Results</a><a class="hide" href="articles.html">Articles</a>
       <a class="pill small" href="#join">Join in</a>
     </header>
@@ -157,11 +160,11 @@
         <p>We taught an AI that grew up on birds to tell Southeast Asian bats apart, with at most fifteen recordings of each.</p>
       </div>
       <div class="numbers">
-        <div class="card"><b>82%</b><h3>right genus</h3><p>At places it had never heard before.</p></div>
+        <div class="card"><b>82%</b><h3>right genus</h3><p>At sites we kept out of its training.</p></div>
         <div class="card"><b>63%</b><h3>right species</h3><p>In the same test, out of 49 species. Guessing would get 2%.</p></div>
         <div class="card"><b>91</b><h3>species so far</h3><p>From Vietnam, Malaysia and Indonesia, in our largest test.</p></div>
       </div>
-      <p class="fine">Measured on clean library recordings from ChiroVox, so a real night is harder. Whole evenings recorded in the wild are next. Every test is public, with its limits: <a href="https://github.com/WildWard/batlab">see them all</a>.</p>
+      <p class="fine">Measured on clean library recordings from ChiroVox, so a real night is harder. Some of the test sites lie close to ones it knew; far from them it gets fewer right. Whole evenings recorded in the wild are next. Every test is public, with its limits: <a href="https://github.com/WildWard/batlab">see them all</a>.</p>
     </div>
   </section>
 
