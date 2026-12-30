@@ -114,8 +114,8 @@ footer p { margin: 0 0 6px; }
     <div class="inner">
       <p class="eyebrow">Field notes · Bats and wind energy</p>
       <h1 id="title" class="display">Wind is coming to <span>Asia's bat country</span></h1>
-      <p class="lede">Southeast Asia is about to build a lot of wind turbines, in some of the most bat-rich places on Earth. The world already knows how to keep turbines from killing most bats. But every fix starts with knowing which bats are flying past, and in this region there's no free, ready-to-use tool that can tell you that yet.</p>
-      <p class="meta">WildWard · 25 October 2026 · 8 min read</p>
+      <p class="lede">Southeast Asia is about to build a lot of wind turbines, in some of the most bat-rich places on Earth. The world already knows how to keep turbines from killing most bats. But choosing where to build, and showing which species are at risk, starts with knowing which bats are there. For most of this region we know of no free, ready-to-use tool that can tell you.</p>
+      <p class="meta">25 October 2026, 8 minutes. Corrected 30 December 2026: what curtailment needs, and our own test numbers.</p>
     </div>
   </section>
 
@@ -148,24 +148,24 @@ footer p { margin: 0 0 6px; }
     <p>The build-out is real. The Philippines has awarded 92 offshore wind service contracts with around 68 GW of potential capacity, and its first offshore auction targets 3.3 GW for delivery from 2028.<sup><a href="#s8">8</a></sup> Vietnam had about 4.8 GW of wind installed by the end of 2023, with more going up in the Mekong Delta: Vinh Long province alone runs 650 MW and aims for 922 MW by the end of 2026.<sup><a href="#s9">9</a></sup><sup><a href="#s10">10</a></sup></p>
     <p>Clean energy is the right call. The aim is to build it without wiping out the animals that keep forests and farms healthy.</p>
 
-    <h2 class="display">The fixes exist. They need ears.</h2>
+    <h2 class="display">The fixes exist. Good siting needs ears.</h2>
     <p>Wind farms elsewhere have learned to cut bat deaths sharply while losing very little power:</p>
     <ul>
       <li><strong>Curtailment.</strong> Most bats fly in low wind, when turbines make little power anyway. Starting turbines at a slightly higher wind speed cut bat deaths by 44-93% on the nights tested in Pennsylvania, for at most 1% of yearly output.<sup><a href="#s4">4</a></sup> Across six North American sites, each extra 1 m/s of start-up wind speed cut deaths by about a third.<sup><a href="#s11">11</a></sup></li>
       <li><strong>Smart curtailment.</strong> Detectors on the turbines listen for bats in real time, and the turbines slow down only when bats are actually there. In a randomised trial in Wisconsin, this meant 74-91% fewer deaths of five bat species, and turbines stood still less often than under blanket curtailment.<sup><a href="#s12">12</a></sup></li>
       <li><strong>Better siting.</strong> Surveys before construction show where and when bats are most active, so turbines can go up away from roosts and flight paths.<sup><a href="#s6">6</a></sup></li>
     </ul>
-    <p>Every one of these runs on acoustic data: recordings of bat calls, identified to species. In Europe and North America, software does much of that identification. In Southeast Asia that work has barely started. A 2022 study built a semi-automated classifier for Borneo that sorts calls into four call types and names some species,<sup><a href="#s18">18</a></sup> but there's no free tool that covers the region and learns local species. When we tested a leading free bat AI on Malaysian recordings, it named none of the 12 bats correctly, because it only knows European species.</p>
+    <p>Curtailment can work without species names: a wind speed limit, or a detector that simply hears bats, is enough. Species matter for siting, for impact assessments, and for knowing whether a threatened bat is at risk. That takes recordings identified to species. In Europe and North America, software does much of that work. In Southeast Asia it has barely started. A free classifier for Borneo sorts calls into four call types and names some species,<sup><a href="#s18">18</a></sup> but we found nothing that covers the whole region.</p>
 
     <h2 class="display">Where WildWard comes in</h2>
-    <p>That's the gap we're building for: free, open, offline software that identifies Southeast Asian bats from their calls, good enough for impact surveys and, later, for smart curtailment. Open matters here. A developer, a regulator and an independent researcher can all run the same tool on the same recordings and check each other's results.</p>
-    <p>On library recordings, our method already names 78% of recordings to the right species across 91 Southeast Asian species, and 90% to the right genus.</p>
+    <p>WildWard Listen is a free, open, offline app for reviewing bat recordings. It doesn't come with a list of Southeast Asian species: it learns from calls that local experts have identified. Open matters here. A developer, a regulator and an independent researcher can all run the same tool on the same recordings and check each other's results.</p>
+    <p>On clean library recordings our method names 63% of recordings to the right species at places it has never heard (49 species), and 82% to the right genus.</p>
 
     <div class="honest">
       <h3>Where we honestly are</h3>
       <ul>
-        <li>Our accuracy comes from clean, close-range library recordings. Recordings from turbine height are fainter and messier, so real accuracy will be lower until we train on survey data from wind sites.</li>
-        <li>The tool can't yet reliably flag a species it has never heard. We say so in the software and in our results.</li>
+        <li>Our accuracy comes from clean, close-range library recordings. Recordings from turbine height are fainter and messier, so expect much less there. On 28 library recordings of bats flying free, only one was named right.</li>
+        <li>The app can't yet reliably flag a species it has never heard. We say so in the app and in our results.</li>
         <li>Our test recordings are licensed for non-commercial research only. Commercial survey work needs training data from partners who agree to it, and we'll only use it with their permission.</li>
       </ul>
     </div>
