@@ -14,30 +14,31 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="site.css">
 <style>
-.bar { background: var(--forest); }
-.intro { padding: clamp(56px, 8vw, 100px) 0 48px; }
-.intro h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); line-height: 1.04; letter-spacing: -.03em; }
-.intro h1 span { color: var(--leaf); }
-.intro p { margin-top: 20px; max-width: 36em; color: var(--soft); }
-.list { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-bottom: clamp(80px, 11vw, 140px); }
-.list .card { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
-.list .card:hover { color: inherit; }
-.list img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.list .body { padding: 28px 30px 32px; display: grid; gap: 12px; justify-items: start; }
-.list h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); line-height: 1.15; }
-.list p { color: var(--soft); }
-.when { font-size: .95rem; color: var(--soft); }
-footer p + p { margin-top: 8px; } footer .wrap { font-size: .9rem; color: #a9c2b3; }
+.bar { border-bottom: 1px solid var(--line); }
+.intro { padding: clamp(50px, 6vw, 90px) 0 44px; }
+.intro h1 { font-size: clamp(2.4rem, 4.3vw, 4.4rem); line-height: 1.04; }
+.intro h1 span { color: var(--mint); }
+.intro p { margin-top: 18px; max-width: 36em; font-size: 1.15rem; }
+.list { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-bottom: clamp(70px, 9vw, 130px); }
+.card { border: 1px solid var(--edge); border-radius: 22px; overflow: hidden; background: linear-gradient(160deg, #0a2c21, #051a13); text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.card:hover { color: inherit; border-color: rgba(111, 227, 165, .55); }
+.card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.card .body { padding: 28px 30px 32px; display: grid; gap: 12px; justify-items: start; }
+.card h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.15; }
+.when { font-size: .92rem; color: var(--mute); }
+.under { color: var(--mint); font-weight: 700; }
+footer p + p { margin-top: 8px; } footer .wrap { font-size: .9rem; color: var(--mute); }
 @media (max-width: 800px) { .list { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
 <div class="bar"><header class="top wrap">
-  <a class="mark" href="./" aria-label="WildWard home"><img src="mark.svg" alt="" width="1126" height="1056">WildWard</a>
-  <a class="hide" href="./#animals">Animals</a><a class="hide" href="./#listen">Listen</a><a class="hide" href="./#tests">Results</a><a href="articles.html">Articles</a>
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="1126" height="1056"><span><b>WildWard</b><small>Guardians of the wild</small></span></a>
+  <nav aria-label="Main"><a href="./">Home</a><a href="./#technology">Technology</a><a href="./#mission">Our mission</a><a href="./#research" aria-current="true">Research</a><a href="./#about">About</a></nav>
+  <a class="btn" href="https://github.com/WildWard">GitHub</a>
 </header></div>
 
 <main>

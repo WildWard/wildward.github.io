@@ -18,10 +18,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 The written text, the WildWard name and the WildWard logo are © 2026 WildWard. They are not covered by the MIT License above. Ask first: wildward.org@gmail.com
 
+## Illustrations
+
+The hornbill, flying fox, frog, owl, tarsier and river scenes were made with AI (ChatGPT) for this website. They are illustrations, not photos of real animals.
+
 ## Photos
 
-The wildlife and landscape photos are not ours. Each one stays under its own Creative Commons licence, with the photographer named on the page where it is shown and in `img/credits.json` (title, source page, licence, author). Most are CC BY-SA, so if you reuse one, follow that photo's licence, not this file.
+The photos are not ours. Each one stays under its own Creative Commons licence, with the photographer named on the page where it is shown and in `img/credits.json` (title, source page, licence, author). Most are CC BY-SA, so if you reuse one, follow that photo's licence, not this file.
 
 ## Screenshots of WildWard Listen
 
-The spectrogram in the Listen screenshot is drawn from a CC BY 4.0 recording by Neil M. Furey (ChiroVox A005306).
+The spectrogram in the Listen screenshot is drawn from a CC BY 4.0 recording by Neil M. Furey (ChiroVox A005306). The calls on the home page are drawn from his recording A005135, also CC BY 4.0.

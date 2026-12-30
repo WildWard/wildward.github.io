@@ -1,35 +1,11 @@
 [
  {
-  "key": "hero",
-  "title": "A colony of Giant Golden-Crowned Flying Fox up in the sky in the Philippines.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:A_colony_of_Giant_Golden-Crowned_Flying_Fox_up_in_the_sky_in_the_Philippines.jpg",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "artist": "Luke Marcos Imbong"
- },
- {
-  "key": "tarsier",
-  "title": "Philippine tarsier (Carlito syrichta fraterculus) Bohol.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Philippine_tarsier_(Carlito_syrichta_fraterculus)_Bohol.jpg",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "artist": "Charles J. Sharp"
- },
- {
   "key": "diadema",
   "title": "Hipposideros diadema (3933426171).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Hipposideros_diadema_(3933426171).jpg",
   "license": "CC BY 2.0",
   "license_url": "https://creativecommons.org/licenses/by/2.0",
   "artist": "Michael Pennay from Honiara, Solomon Islands"
- },
- {
-  "key": "foxes",
-  "title": "A Giant Golden-Crowned Flying Fox (Acerodon jubatus) spreading its wings in the Philippines.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:A_Giant_Golden-Crowned_Flying_Fox_(Acerodon_jubatus)_spreading_its_wings_in_the_Philippines.jpg",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "artist": "Luke Marcos Imbong"
  },
  {
   "key": "wind-hero",
@@ -56,20 +32,52 @@
   "artist": "Gilles San Martin from Namur, Belgium"
  },
  {
-  "key": "frog",
-  "title": "Rhacophorus nigropalmatus.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Rhacophorus_nigropalmatus.jpg",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "artist": "Rushenb"
+  "key": "rainforest",
+  "title": "Great hornbill above rainforest hills",
+  "license": "made for WildWard with ChatGPT, 30 December 2026",
+  "note": "illustration, not a photo"
  },
  {
-  "key": "fish-owl",
-  "title": "Buffy Fish-Owl - Day 17 (10) - 54257398283.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Buffy_Fish-Owl_-_Day_17_(10)_-_54257398283.jpg",
-  "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0",
-  "artist": "Andy Reago & Chrissy McClarren",
-  "note": "wild bird, Borneo, 27 October 2024"
+  "key": "rainforest-phone",
+  "title": "Great hornbill above rainforest hills",
+  "license": "made for WildWard with ChatGPT, 30 December 2026",
+  "note": "illustration, not a photo"
+ },
+ {
+  "key": "river",
+  "title": "Rainforest river at dusk",
+  "license": "made for WildWard with ChatGPT, 30 December 2026",
+  "note": "illustration, not a photo"
+ },
+ {
+  "key": "tile-bat",
+  "title": "Flying fox",
+  "license": "made for WildWard with ChatGPT, 30 December 2026",
+  "note": "illustration, not a photo"
+ },
+ {
+  "key": "tile-frog",
+  "title": "Wallace's flying frog",
+  "license": "made for WildWard with ChatGPT, 30 December 2026",
+  "note": "illustration, not a photo"
+ },
+ {
+  "key": "tile-bird",
+  "title": "Buffy fish owl",
+  "license": "made for WildWard with ChatGPT, 30 December 2026",
+  "note": "illustration, not a photo"
+ },
+ {
+  "key": "tile-primate",
+  "title": "Horsfield's tarsier",
+  "license": "made for WildWard with ChatGPT, 30 December 2026",
+  "note": "illustration, not a photo"
+ },
+ {
+  "key": "call",
+  "title": "Calls of Scotophilus kuhlii, ChiroVox A005135",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Neil M. Furey (recording), drawn by WildWard"
  }
 ]

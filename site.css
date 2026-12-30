@@ -1,0 +1,45 @@
+/* WildWard. The rainforest at dusk: near-black green, cream text, and the mint of the logo's eyes for what you can click. */
+:root {
+  --night: #03140f; --deep: #061f17; --panel: #08271d; --edge: rgba(120, 226, 180, .2); --line: rgba(253, 246, 234, .16);
+  --cream: #fdf3e3; --text: #dbe8df; --mute: #a5bfb1; --mint: #6fe3a5; --aqua: #1fe0d0; --side: clamp(20px, 6.2vw, 120px);
+  --font: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: clamp(16px, .2vw + 13px, 18px); background: var(--night); }
+body { margin: 0; background: var(--night); color: var(--text); font: 400 1.0625rem/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--mint); text-underline-offset: 3px; }
+a:hover { color: var(--cream); }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+h1, h2, h3 { color: var(--cream); font-weight: 700; letter-spacing: -.022em; text-wrap: balance; }
+.wrap { width: min(1720px, 100% - 2 * var(--side)); margin-inline: auto; }
+.over { font-size: .82rem; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--mint); }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 26px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid rgba(111, 227, 165, .65); color: var(--cream); background: rgba(3, 20, 15, .45); transition: background .2s, box-shadow .2s, border-color .2s; }
+.btn:hover { color: var(--cream); background: rgba(111, 227, 165, .14); border-color: var(--mint); }
+.btn.main { border: 0; color: #03251b; background: linear-gradient(100deg, var(--aqua), #62f0a4); box-shadow: 0 0 26px rgba(49, 230, 190, .32); }
+.btn.main:hover { color: #03251b; box-shadow: 0 0 38px rgba(49, 230, 190, .55); }
+.btn svg, .ico { width: 1.35em; height: 1.35em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn .gh { fill: currentColor; stroke: none; }
+
+.top { position: relative; z-index: 3; display: flex; align-items: center; gap: 14px clamp(20px, 3vw, 52px); flex-wrap: wrap; padding: 24px 0; }
+.brand { display: flex; align-items: center; gap: 18px; margin-right: auto; text-decoration: none; color: var(--cream); }
+.brand img { width: 68px; }
+.brand b { display: block; font-size: 1.75rem; line-height: 1.1; letter-spacing: -.02em; }
+.brand small { display: block; margin-top: 5px; font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text); }
+.top nav { display: flex; gap: clamp(18px, 2.6vw, 46px); }
+.top nav a { white-space: nowrap; color: var(--cream); text-decoration: none; padding: 8px 0; border-bottom: 3px solid transparent; font-weight: 500; }
+.top nav a:hover { border-color: rgba(111, 227, 165, .5); }
+.top nav a[aria-current] { color: var(--aqua); border-color: var(--aqua); }
+.top .btn { min-height: 46px; padding: 0 20px; }
+
+.foot { border-top: 1px solid var(--line); background: #020e0a; padding: 48px 0 40px; }
+.maker { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: center; }
+.maker img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; }
+.maker p { flex: 1 1 320px; max-width: 46rem; margin-right: auto; }
+.maker b { color: var(--cream); }
+.credits { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: .88rem; color: var(--mute); }
+.credits a { color: inherit; }
+@media (max-width: 900px) { .top nav { order: 3; width: 100%; overflow-x: auto; gap: 22px; scrollbar-width: none; } .top nav::-webkit-scrollbar { display: none; } .brand img { width: 56px; } .brand b { font-size: 1.4rem; } .brand small { font-size: .62rem; } }
+@media (max-width: 480px) { .top .btn span { display: none; } .top .btn { padding: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
