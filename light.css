@@ -1,7 +1,7 @@
-/* WildWard, light green. Colours come from the logo: forest green, leaf green, river teal, sun orange. */
+/* WildWard: earth and forest, and one light. Cyan is the light in the logo's eyes: only for what is alive or what to do next. */
 :root {
-  --forest: #0b301e; --deep: #082517; --leaf: #4a7a3f; --teal: #2c6554; --sun: #f09f1e;
-  --cream: #fbf9f1; --mint: #e6eedf; --soft: #3f5a4b; --line: #dfe7da; --onforest: #c5d9cd;
+  --forest: #06261b; --deep: #04180f; --leaf: #4d7340; --teal: #1d5a4a; --light: #4fe9f5; --lightline: #19b5c5;
+  --cream: #fef6e9; --sand: #f0e5d0; --soft: #47564a; --line: #e4d9c3; --onforest: #c3d6cb;
   --display: "Outfit", "Segoe UI", system-ui, sans-serif; --body: "Figtree", "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -10,31 +10,31 @@ body { margin: 0; background: var(--cream); color: var(--forest); font: 400 1.12
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--teal); text-underline-offset: 3px; }
 a:hover { color: var(--forest); }
-:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--lightline); outline-offset: 3px; border-radius: 6px; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
 .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
-.pill { display: inline-block; background: var(--sun); color: var(--forest); font-weight: 600; font-size: 1.15rem; line-height: 1.2; text-decoration: none; border-radius: 99px; padding: 18px 36px; }
-.pill:hover { background: #ffb13a; color: var(--forest); }
+.pill { display: inline-block; background: var(--light); color: var(--forest); font-weight: 600; font-size: 1.15rem; line-height: 1.2; text-decoration: none; border-radius: 99px; padding: 18px 36px; }
+.pill:hover { background: #8af4fb; color: var(--forest); }
 .pill.small { font-size: 1rem; padding: 12px 24px; }
-.under { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--sun); padding: 6px 0; color: inherit; }
+.under { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--lightline); padding: 6px 0; color: inherit; }
 .under:hover { color: inherit; border-bottom-width: 4px; padding-bottom: 4px; }
 
 .top { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; padding: 26px 0; color: var(--cream); }
 .top a { color: var(--cream); text-decoration: none; }
 .top a:not(.pill):not(.mark):hover { text-decoration: underline; }
 .top .mark { display: flex; align-items: center; gap: 14px; margin-right: auto; font: 700 1.55rem/1 var(--display); letter-spacing: -.01em; }
-.top .mark img { width: 46px; }
+.top .mark img { width: 58px; height: auto; margin: -6px 0; }
 .top .pill { color: var(--forest); }
 
 .label { display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 600; font-size: 1rem; color: var(--teal); }
-.label::before, .label::after { content: ""; width: 34px; height: 2px; background: var(--sun); }
+.label::before, .label::after { content: ""; width: 34px; height: 2px; background: var(--lightline); }
 .head { text-align: center; }
 .head h2 { font-size: clamp(2.1rem, 4.4vw, 3.15rem); line-height: 1.1; margin: 24px 0 22px; }
 .head h2 span { color: var(--leaf); }
 .head > p:not(.label) { max-width: 660px; margin-inline: auto; color: var(--soft); text-wrap: balance; }
 
-.card { background: #fff; border: 1px solid #e3eadc; border-radius: 18px; box-shadow: 0 10px 30px rgba(11, 48, 30, .08); overflow: hidden; }
+.card { background: #fff; border: 1px solid #ebdfc8; border-radius: 18px; box-shadow: 0 10px 30px rgba(60, 44, 20, .09); overflow: hidden; }
 .foot { background: var(--deep); color: var(--cream); padding: 48px 0 40px; }
 .foot a { color: inherit; }
 .maker { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: center; }

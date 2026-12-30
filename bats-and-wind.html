@@ -19,10 +19,10 @@
 .bar { background: var(--forest); position: relative; z-index: 3; }
 .hero { position: relative; background: var(--forest); color: var(--cream); overflow: hidden; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 75%; opacity: .55; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--forest) 0%, rgba(11,48,30,.35) 60%, rgba(11,48,30,.75) 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--forest) 0%, rgba(6,38,27,.35) 60%, rgba(6,38,27,.75) 100%); }
 .hero .inner { position: relative; z-index: 2; width: min(860px, 100% - 48px); margin-inline: auto; padding: clamp(80px, 13vw, 170px) 0 clamp(48px, 7vw, 80px); }
 .hero h1 { font-size: clamp(2.5rem, 6vw, 4.9rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 26px; }
-.hero h1 span { color: var(--sun); }
+.hero h1 span { color: var(--light); }
 .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; }
 .meta { margin-top: 24px; font-size: 1rem; color: var(--onforest); }
 .credit { position: absolute; right: 16px; bottom: 12px; z-index: 3; font-size: .8rem; color: rgba(251,249,241,.75); }
@@ -32,16 +32,16 @@ article h2:first-child { margin-top: 0; }
 article p { margin: 0 0 20px; } article ul { padding-left: 22px; margin: 0 0 20px; } article li { margin-bottom: 10px; }
 sup a { font-size: .72rem; text-decoration: none; padding-left: 2px; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 34px 0 38px; }
-.stat { background: #fff; border: 1px solid #e3eadc; border-radius: 18px; padding: 24px 22px; box-shadow: 0 10px 30px rgba(11,48,30,.08); }
+.stat { background: #fff; border: 1px solid #ebdfc8; border-radius: 18px; padding: 24px 22px; box-shadow: 0 10px 30px rgba(6,38,27,.08); }
 .stat strong { display: block; font: 600 2.3rem/1 var(--display); letter-spacing: -.02em; color: var(--teal); margin-bottom: 10px; }
 .stat span { font-size: 1rem; line-height: 1.45; display: block; color: var(--soft); }
 article .pull { font: 600 clamp(1.35rem, 2.6vw, 1.75rem)/1.3 var(--display); letter-spacing: -.015em; color: var(--leaf); margin: 42px 0; }
-.honest { background: var(--mint); border-radius: 18px; padding: 28px 30px; margin: 30px 0; }
+.honest { background: var(--sand); border-radius: 18px; padding: 28px 30px; margin: 30px 0; }
 .honest h3 { font-size: 1.35rem; margin-bottom: 14px; } .honest ul { margin-bottom: 0; }
 .cta { background: var(--forest); color: var(--cream); border-radius: 22px; padding: clamp(32px, 5vw, 56px); margin: 60px 0 0; }
 .cta h2 { margin-top: 0; } .cta p { color: var(--onforest); }
-.cta .btn { display: inline-block; background: var(--sun); color: var(--forest); font-weight: 600; text-decoration: none; border-radius: 99px; padding: 15px 28px; margin: 8px 24px 0 0; }
-.cta .btn + a.btn { background: none; color: var(--cream); padding: 6px 0; border-radius: 0; border-bottom: 2px solid var(--sun); }
+.cta .btn { display: inline-block; background: var(--light); color: var(--forest); font-weight: 600; text-decoration: none; border-radius: 99px; padding: 15px 28px; margin: 8px 24px 0 0; }
+.cta .btn + a.btn { background: none; color: var(--cream); padding: 6px 0; border-radius: 0; border-bottom: 2px solid var(--lightline); }
 .sources { width: min(720px, 100% - 48px); margin: 0 auto; padding: 60px 0; font-size: .95rem; line-height: 1.6; color: var(--soft); }
 .sources h2 { font-size: 1.35rem; margin-bottom: 16px; color: var(--forest); } .sources ol { padding-left: 22px; margin: 0; } .sources li { margin-bottom: 8px; overflow-wrap: anywhere; }
 footer .wrap { font-size: .9rem; color: #a9c2b3; } footer p + p { margin-top: 8px; }
@@ -51,7 +51,7 @@ footer .wrap { font-size: .9rem; color: #a9c2b3; } footer p + p { margin-top: 8p
 <body>
 
 <div class="bar"><header class="top wrap">
-  <a class="mark" href="./" aria-label="WildWard home"><img src="logo.png" alt="" width="240" height="281">WildWard</a>
+  <a class="mark" href="./" aria-label="WildWard home"><img src="mark-dark.svg" alt="" width="1046" height="970">WildWard</a>
   <a class="hide" href="./#animals">Animals</a><a class="hide" href="./#listen">Listen</a><a class="hide" href="./#tests">Results</a><a href="articles.html">Articles</a>
 </header></div>
 
