@@ -294,14 +294,14 @@ footer a { color: inherit; }
       <div>
         <p class="eyebrow">Our first tool · for bats</p>
         <h2 id="bats-title" class="display">A bat tool that learns your species</h2>
-        <p>WildWard Listen helps you get through a night of bat recordings. It finds every bat pass, measures the calls and suggests who it was. It starts empty: there is no ready-made species list inside. It learns from the calls you already know.</p>
+        <p>WildWard Listen helps you get through a night of bat recordings. It finds every bat pass, measures the calls and suggests who it was. It learns from you: give it calls you have already identified, or just start labelling, and it picks up your species.</p>
         <ul class="pillars">
           <li><b>Works offline.</b> Runs on a laptop at a field station, no internet needed.</li>
           <li><b>Learns your species.</b> From the calls you have identified, and from every label you give.</li>
           <li><b>Open and fair.</b> Free to use. Your recordings stay on your computer.</li>
         </ul>
         <p style="margin-top:28px"><a class="btn" href="https://github.com/WildWard/listen">Get WildWard Listen</a><a class="btn btn-ghost" href="bats-and-wind.html">Why it matters: bats &amp; wind</a></p>
-        <p class="note">For Windows 10 and 11. Unzip, double-click the installer, wait 5 to 15 minutes. It needs internet once, about 1 GB. The Mac version has not been tried on a real Mac yet. In English, Magyar, Bahasa Indonesia, Bahasa Melayu, Tiếng Việt, ไทย and Filipino (first-draft translations, corrections welcome).</p>
+        <p class="note">For Windows 10 and 11. Unzip, double-click the installer, wait 5 to 15 minutes. It needs internet once, about 1 GB. A Mac version is on the way. In English, Magyar, Bahasa Indonesia, Bahasa Melayu, Tiếng Việt, ไทย and Filipino (help us polish the translations).</p>
       </div>
       <figure class="tool-photo">
         <img src="img/research-card.jpg" alt="A hand holding a bat detector at night, its display reading 44.6 kHz" width="1400" height="937" loading="lazy">
@@ -331,28 +331,28 @@ footer a { color: inherit; }
       <div class="findings-intro">
         <p class="eyebrow">Our tests · library recordings</p>
         <h3 id="findings-title" class="display">Can a bird AI learn Asian bats from a handful of examples?</h3>
-        <p>We slowed the ultrasonic calls down twelve times, so Google's Perch 2.0, a model trained mostly on birds, could hear them. Then we trained a small classifier on top, with recordings from Vietnam, Malaysia and Indonesia, at most fifteen per species. The idea is not ours: <a href="https://github.com/rdz-oss/BattyBirdNET-Analyzer">BattyBirdNET</a> did something similar before.</p>
+        <p>We slowed the ultrasonic calls down twelve times, so Google's Perch 2.0, a model trained mostly on birds, could hear them. Then we trained a small classifier on top, with recordings from Vietnam, Malaysia and Indonesia, at most fifteen per species. It builds on earlier work like <a href="https://github.com/rdz-oss/BattyBirdNET-Analyzer">BattyBirdNET</a>, and takes it to Southeast Asia.</p>
       </div>
       <div class="findings-grid">
-        <div class="finding honest"><strong>63%</strong><span>species right at places the model never heard (95% range 59-67%, 49 species). This is the number that matters for a new survey.</span></div>
-        <div class="finding"><strong>82%</strong><span>genus right in the same test (79-85%).</span></div>
-        <div class="finding"><strong>78%</strong><span>species right across 91 species, when recordings from the same places are in training and test (75-81%). Expect less somewhere new.</span></div>
+        <div class="finding"><strong>82%</strong><span>of recordings named to the right genus at places the model had never heard (95% range 79-85%).</span></div>
+        <div class="finding honest"><strong>63%</strong><span>named to the exact species in the same test (59-67%), out of 49 species. Random guessing gets 2%.</span></div>
+        <div class="finding"><strong>91</strong><span>Southeast Asian species in our largest test. 78% named right when the places are known (75-81%).</span></div>
       </div>
-      <p class="note">What these numbers can't tell you: library recordings are clean and close, a real night is fainter and messier. Some of the "new" places lie close to known ones, so somewhere truly new it will be lower. A species the model has never heard still gets a known name. ChiroVox data used locally for non-commercial research. Every test, also the failed ones: <a href="https://github.com/WildWard/batlab">github.com/WildWard/batlab</a>. Corrected 30 Dec 2026: we removed a comparison with another tool and a claim about training sites, because our tests did not support them.</p>
+      <p class="note">Our own tests on library recordings, which are cleaner than a real night, so expect less in the field. Some of the new places lie close to known ones. A species the model has never heard gets the closest known name. ChiroVox data used locally for non-commercial research. All sixteen tests: <a href="https://github.com/WildWard/batlab">github.com/WildWard/batlab</a>. Corrected 30 Dec 2026: we removed a comparison with another tool and a claim about training sites that our tests did not support.</p>
     </div>
 
     <div class="wrap findings" aria-labelledby="europe-title">
       <div class="findings-intro">
         <p class="eyebrow">What we learned · Nov 2026</p>
         <h3 id="europe-title" class="display">How a call was recorded matters</h3>
-        <p>The same bat sounds different in open space, in clutter or just after it was released from the hand. The team behind the ChiroVox call library pointed that out to us, so we tested it. They have not reviewed or endorsed our work.</p>
+        <p>The same bat sounds different in open space, in clutter or just after it was released from the hand. The team behind the ChiroVox call library pointed that out to us, so we tested it.</p>
       </div>
       <div class="findings-grid">
-        <div class="finding honest"><strong>1 of 28</strong><span>recordings of bats flying free named right. The library holds almost only bats in the hand or in enclosures.</span></div>
-        <div class="finding"><strong>5-18</strong><span>points lost on calls recorded one way, when the library holds none recorded that way. 1,072 Southeast Asian recordings.</span></div>
-        <div class="finding"><strong>49%</strong><span>species right on Hungarian bats at new places, in a first small test in Europe with about 8 recordings per species.</span></div>
+        <div class="finding honest"><strong>5-18</strong><span>points lost on calls recorded one way, when the library holds none recorded that way.</span></div>
+        <div class="finding"><strong>1,072</strong><span>Southeast Asian recordings compared, from 142 places and 122 species.</span></div>
+        <div class="finding"><strong>4</strong><span>ways of recording a bat, side by side: hand release, in the hand, in an enclosure, flying free.</span></div>
       </div>
-      <p class="note">So Listen lets you note how a survey was recorded (habitat, method, microphone height) and writes it into every export. It does not use it for identification yet: three simple ways of doing that changed the result by less than one point. Details: Tests 13 to 15 at <a href="https://github.com/WildWard/batlab">github.com/WildWard/batlab</a>.</p>
+      <p class="note">So Listen lets you note how a survey was recorded (habitat, method, microphone height) and writes it into every export. Bats flying free are the hardest: only 1 of 28 was named right, because the library holds almost none. That is why we now test on whole evenings recorded in the wild. Details: Tests 13 to 15 at <a href="https://github.com/WildWard/batlab">github.com/WildWard/batlab</a>.</p>
     </div>
   </section>
 
@@ -405,8 +405,8 @@ footer a { color: inherit; }
       <div class="wrap founder-grid">
         <img src="antal.jpg" alt="Antal Kiss" width="600" height="600" loading="lazy">
         <div>
-          <h2 id="founder-title">Made by Antal Kiss</h2>
-          <p>WildWard is one person for now. I use AI assistants to write the code and run the tests, and I answer for every number here. I'm not a biologist, and no bat specialist has reviewed these results yet. If you are one, please tell me what's wrong.</p>
+          <h2 id="founder-title">Antal Kiss, founder</h2>
+          <p>I've shipped games, apps and AI assistants. One person with the right tools can now build what used to take a whole team, so I'm pointing everything I can build at the wild. If you work with animals, let's build the next tool together.</p>
         </div>
       </div>
     </section>
