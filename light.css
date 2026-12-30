@@ -6,7 +6,7 @@
   --display: "Outfit", "Segoe UI", system-ui, sans-serif; --body: "Figtree", "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: clamp(16px, .62vw + 7.2px, 21px); }   /* text grows with the screen, so a big monitor doesn't get tiny cards */
+html { scroll-behavior: smooth; font-size: clamp(16px, .2vw + 13px, 18px); }
 body { margin: 0; background: var(--cream); color: var(--forest); font: 400 1.125rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--moss); text-underline-offset: 3px; }
@@ -31,9 +31,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01
 .label { display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 600; font-size: 1rem; color: var(--moss); }
 .label::before, .label::after { content: ""; width: 34px; height: 2px; background: var(--leaf); }
 .head { text-align: center; }
-.head h2 { font-size: clamp(2.1rem, 3.6vw, 4.2rem); line-height: 1.1; margin: 24px 0 22px; }
+.head h2 { font-size: clamp(2rem, 2.9vw, 3.2rem); line-height: 1.1; margin: 24px 0 22px; }
 .head h2 span { color: var(--leaf); }
-.head > p:not(.label) { max-width: 780px; font-size: clamp(1.125rem, 1.15vw, 1.35rem); margin-inline: auto; color: var(--soft); text-wrap: balance; }
+.head > p:not(.label) { max-width: 780px; font-size: 1.15rem; margin-inline: auto; color: var(--soft); text-wrap: balance; }
 
 .card { background: #fff; border: 1px solid #ebdfc8; border-radius: 18px; box-shadow: 0 10px 30px rgba(60, 44, 20, .09); overflow: hidden; }
 .foot { background: var(--deep); color: var(--cream); padding: 48px 0 40px; }

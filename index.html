@@ -20,15 +20,16 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="light.css">
 <style>
-.hero { position: relative; overflow: hidden; background: var(--deep); color: var(--cream); min-height: 100svh; display: flex; flex-direction: column; }
-.hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 12%; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(4,24,15,.94) 0%, rgba(4,24,15,.78) 30%, rgba(4,24,15,.12) 58%, rgba(4,24,15,0) 72%), linear-gradient(180deg, rgba(4,24,15,.7), rgba(4,24,15,0) 20%); }
+.hero { position: relative; overflow: hidden; background: #000; color: var(--cream); min-height: 100svh; display: flex; flex-direction: column; }
+/* the photo as it is: no tint, nothing drawn on it. Its own night is black, so the screen around it is too. */
+.hero > img { position: absolute; right: -4%; top: 0; width: 82%; max-width: none; height: 100%; object-fit: cover; object-position: 60% 45%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #000 22%, rgba(0,0,0,0) 38%), radial-gradient(38% 36% at 86% 0%, #000 62%, rgba(0,0,0,0) 100%); }
 .hero .wrap { position: relative; z-index: 2; }
 .say { margin-block: auto; padding: 40px 0 100px; }
 .say > div { max-width: min(46rem, 48vw); display: grid; gap: clamp(22px, 2vw, 36px); }
-.say h1 { font-size: clamp(3rem, 7.2vw, 9rem); line-height: 1; letter-spacing: -.03em; }
+.say h1 { font-size: clamp(2.9rem, 4.9vw, 5.4rem); line-height: 1; letter-spacing: -.03em; }
 .say h1 span { display: block; color: var(--sprout); font-weight: 400; }
-.say p { font-size: clamp(1.25rem, 1.45vw, 1.75rem); line-height: 1.45; max-width: 34em; }
+.say p { font-size: clamp(1.15rem, 1.15vw, 1.3rem); line-height: 1.5; max-width: 30em; }
 .go { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
 .say .free { font-size: 1rem; color: var(--onforest); }
 
@@ -86,8 +87,8 @@
 
 @media (max-width: 1000px) { .tiles { grid-template-columns: 1fr 1fr; } .three, .numbers { grid-template-columns: 1fr; } .three figure { height: 260px; } .story { grid-template-columns: 1fr; } }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .hero picture img { height: 64%; object-position: 50% 8%; }
-  .hero::before { background: linear-gradient(0deg, var(--deep) 42%, rgba(4,24,15,0) 66%), linear-gradient(180deg, rgba(4,24,15,.6), rgba(4,24,15,0) 18%); }
+  .hero > img { right: -30%; width: 165%; height: 60%; object-position: 50% 60%; }
+  .hero::before { background: linear-gradient(0deg, #000 44%, rgba(0,0,0,0) 70%), radial-gradient(48% 16% at 92% 0%, #000 60%, rgba(0,0,0,0) 100%); }
   .say > div { max-width: none; }
   .say { margin-block: auto 0; padding: 46svh 0 44px; }
   .say p { font-size: 1.15rem; }
@@ -101,7 +102,7 @@
 <body>
 <main id="top">
   <section class="hero">
-    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="img/owl-hero-phone.jpg"><img src="img/owl-hero.jpg" alt="A wild buffy fish owl in the Sundarbans forest, staring straight at you" width="2400" height="1300" fetchpriority="high"></picture>
+    <img src="img/diadema.jpg" alt="A leaf-nosed bat in flight at night, its face and both wings in view" width="2000" height="1333" fetchpriority="high">
     <header class="top wrap">
       <a class="mark" href="#top" aria-label="WildWard home"><img src="mark.svg" alt="" width="1126" height="1056">WildWard</a>
       <a class="hide" href="#animals">Animals</a><a class="hide" href="#listen">Listen</a><a class="hide" href="#tests">Results</a><a class="hide" href="articles.html">Articles</a>
@@ -123,7 +124,7 @@
         <p>Southeast Asia is one of the richest places for wildlife on Earth. The people who look after it bring home more recordings and pictures than anyone can go through. We build the tools that help.</p>
       </div>
       <div class="tiles">
-        <article class="tile found"><img src="img/diadema.jpg" alt="A leaf-nosed bat in flight at night, its face and both wings in view" style="object-position: 52% 50%; transform: translate(4%, -15%) scale(1.34)" loading="lazy"><div><span class="state on">Ready to use</span><h3>Bats</h3><p>Listen finds and sorts their calls.</p></div></article>
+        <article class="tile found"><img src="img/hero.jpg" alt="Giant golden-crowned flying foxes in a blue sky" style="object-position: 30% 20%" loading="lazy"><div><span class="state on">Ready to use</span><h3>Bats</h3><p>Listen finds and sorts their calls.</p></div></article>
         <article class="tile"><img src="img/frog.jpg" alt="Wallace's flying frog holding on to a green stem" loading="lazy"><div><span class="state">Next</span><h3>Frogs</h3><p>A pond at night is full of names.</p></div></article>
         <article class="tile"><img src="img/fish-owl.jpg" alt="A wild buffy fish owl on a branch" style="object-position: 50% 12%" loading="lazy"><div><span class="state">Next</span><h3>Birds</h3><p>From first song to last owl.</p></div></article>
         <article class="tile"><img src="img/tarsier.jpg" alt="A Philippine tarsier with huge round eyes" style="object-position: 38% 30%" loading="lazy"><div><span class="state">Next</span><h3>Primates</h3><p>The shy ones, up in the trees.</p></div></article>
@@ -186,7 +187,7 @@
       <a class="under" href="https://github.com/WildWard">Our code on GitHub</a>
     </div>
     <div class="credits">
-      <p>Photos: buffy fish owl in the Sundarbans by Khan Mashuk Ahmed (<a href="https://commons.wikimedia.org/wiki/File:%E0%A6%AE%E0%A7%87%E0%A6%9F%E0%A7%87_%E0%A6%AE%E0%A7%87%E0%A6%9B%E0%A7%8B%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%81%E0%A6%9A%E0%A6%BE(Bubo_ketupu)_%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8,%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A5%A4.jpg">original</a>, background widened; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); leaf-nosed bat by Michael Pennay (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); flying foxes by Luke Marcos Imbong, Wallace’s flying frog by <a href="https://commons.wikimedia.org/wiki/File:Rhacophorus_nigropalmatus.jpg">Rushenb</a>, tarsier by Charles J. Sharp (all <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); bat detector by Gilles San Martin (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>); wind turbines by Luke Vlog Series (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Via Wikimedia Commons, resized.</p>
+      <p>Photos: buffy fish owl on Borneo by Andy Reago &amp; Chrissy McClarren (<a href="https://commons.wikimedia.org/wiki/File:Buffy_Fish-Owl_-_Day_17_(10)_-_54257398283.jpg">original</a>, cropped; <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); leaf-nosed bat by Michael Pennay (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); flying foxes by Luke Marcos Imbong, Wallace’s flying frog by <a href="https://commons.wikimedia.org/wiki/File:Rhacophorus_nigropalmatus.jpg">Rushenb</a>, tarsier by Charles J. Sharp (all <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); bat detector by Gilles San Martin (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>); wind turbines by Luke Vlog Series (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Via Wikimedia Commons, resized.</p>
       <p>Test recordings: ChiroVox, used for non-commercial research and not redistributed. Görföl et al. 2022, PeerJ 10:e12445.</p>
       <p>© 2026 WildWard. Corrected 30 December 2026: we removed a comparison with another tool and a claim about training sites that our tests did not support.</p>
     </div>
