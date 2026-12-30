@@ -24,8 +24,14 @@ The hornbill, flying fox, frog, owl, tarsier and river scenes were made with AI 
 
 ## Photos
 
-The photos are not ours. Each one stays under its own Creative Commons licence, with the photographer named on the page where it is shown and in `img/credits.json` (title, source page, licence, author). Most are CC BY-SA, so if you reuse one, follow that photo's licence, not this file.
+The photos are not ours. Each one stays under its own Creative Commons licence, our crops included, with the photographer named on the page where it is shown and in `img/credits.json` (title, source page, licence, author). One is CC BY (the leaf-nosed bat), two are CC BY-SA (the wind farm, used twice, and the bat detector), so if you reuse one, follow that photo's licence, not this file.
+
+The portrait of Antal Kiss (`antal.jpg`) has no open licence.
 
 ## Screenshots of WildWard Listen
 
-The spectrogram in the Listen screenshot is drawn from a CC BY 4.0 recording by Neil M. Furey (ChiroVox A005306). The calls on the home page are drawn from his recording A005135, also CC BY 4.0.
+`img/listen-quick-review.jpg` is shown in the README of Listen 0.5, not on this site. Its spectrogram is drawn from a CC BY 4.0 recording by Neil M. Furey (ChiroVox A005306). The calls on the home page are drawn from his recording A005135, also CC BY 4.0.
+
+## Font
+
+Figtree, under the SIL Open Font License 1.1, kept in `fonts/`.
