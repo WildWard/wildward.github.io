@@ -1,0 +1,49 @@
+/* WildWard, light green. Colours come from the logo: forest green, leaf green, river teal, sun orange. */
+:root {
+  --forest: #0b301e; --deep: #082517; --leaf: #4a7a3f; --teal: #2c6554; --sun: #f09f1e;
+  --cream: #fbf9f1; --mint: #e6eedf; --soft: #3f5a4b; --line: #dfe7da; --onforest: #c5d9cd;
+  --display: "Outfit", "Segoe UI", system-ui, sans-serif; --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--forest); font: 400 1.125rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--forest); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.pill { display: inline-block; background: var(--sun); color: var(--forest); font-weight: 600; font-size: 1.15rem; line-height: 1.2; text-decoration: none; border-radius: 99px; padding: 18px 36px; }
+.pill:hover { background: #ffb13a; color: var(--forest); }
+.pill.small { font-size: 1rem; padding: 12px 24px; }
+.under { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--sun); padding: 6px 0; color: inherit; }
+.under:hover { color: inherit; border-bottom-width: 4px; padding-bottom: 4px; }
+
+.top { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; padding: 26px 0; color: var(--cream); }
+.top a { color: var(--cream); text-decoration: none; }
+.top a:not(.pill):not(.mark):hover { text-decoration: underline; }
+.top .mark { display: flex; align-items: center; gap: 14px; margin-right: auto; font: 700 1.55rem/1 var(--display); letter-spacing: -.01em; }
+.top .mark img { width: 46px; }
+.top .pill { color: var(--forest); }
+
+.label { display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 600; font-size: 1rem; color: var(--teal); }
+.label::before, .label::after { content: ""; width: 34px; height: 2px; background: var(--sun); }
+.head { text-align: center; }
+.head h2 { font-size: clamp(2.1rem, 4.4vw, 3.15rem); line-height: 1.1; margin: 24px 0 22px; }
+.head h2 span { color: var(--leaf); }
+.head > p:not(.label) { max-width: 660px; margin-inline: auto; color: var(--soft); text-wrap: balance; }
+
+.card { background: #fff; border: 1px solid #e3eadc; border-radius: 18px; box-shadow: 0 10px 30px rgba(11, 48, 30, .08); overflow: hidden; }
+.foot { background: var(--deep); color: var(--cream); padding: 48px 0 40px; }
+.foot a { color: inherit; }
+.maker { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: center; }
+.maker img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.maker p { flex: 1 1 320px; max-width: 46rem; margin-right: auto; line-height: 1.5; color: var(--onforest); }
+.maker b { color: var(--cream); font-weight: 600; }
+.credits { border-top: 1px solid #1d4430; margin-top: 36px; padding-top: 24px; font-size: .9rem; line-height: 1.6; color: #a9c2b3; display: grid; gap: 8px; }
+@media (max-width: 760px) {
+  .top .hide { display: none; }
+  .wrap { width: calc(100% - 40px); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

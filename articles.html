@@ -13,102 +13,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800;125,800&family=Figtree:ital,wght@0,400;0,600;1,400&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="light.css">
 <style>
-:root {
-  --night: #0a1510;
-  --canopy: #10291f;
-  --leaf: #8fbf7a;
-  --wing: #e9a04b;
-  --bone: #eef0ea;
-  --fog: #9fb0a6;
-  --ink: #12201a;
-  --paper: #f3f5f1;
-  --display: "Archivo", "Arial Black", sans-serif;
-  --body: "Figtree", system-ui, sans-serif;
-  --mono: "Martian Mono", ui-monospace, monospace;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--night); color: var(--bone); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--wing); outline-offset: 3px; border-radius: 2px; }
-.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
-.display { font-family: var(--display); font-weight: 800; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em; line-height: .95; }
-.eyebrow { font: 500 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--wing); margin: 0 0 20px; }
-
-.top { display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(16px, 4vw, 44px); }
-.wordmark { font: 800 1.15rem/1 var(--display); font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.wordmark img { width: 34px; height: auto; }
-.wordmark .ward { color: var(--wing); }
-.top nav a { font: 600 .9rem/1 var(--body); text-decoration: none; color: var(--fog); }
-.top nav a:hover { color: var(--bone); }
-
-.intro { padding: clamp(56px, 10vh, 110px) 0 clamp(40px, 6vh, 64px); }
-.intro h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); margin: 0 0 20px; }
+.bar { background: var(--forest); }
+.intro { padding: clamp(56px, 8vw, 100px) 0 48px; }
+.intro h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); line-height: 1.04; letter-spacing: -.03em; }
 .intro h1 span { color: var(--leaf); }
-.intro p:not(.eyebrow) { margin: 0; max-width: 38rem; color: #cdd6cf; font-size: 1.15rem; }
-
-.list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; padding-bottom: clamp(80px, 12vh, 140px); }
-.card { background: var(--canopy); border-radius: 20px; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: transform .2s; }
-.card:hover { transform: translateY(-3px); }
-.card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.card .body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.tag { font: 500 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--wing); }
-.card h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0; }
-.card p { margin: 0; color: #cdd6cf; }
-.card .more { margin-top: auto; font: 500 .75rem/1 var(--mono); color: var(--leaf); padding-top: 8px; }
-.card.log { background: transparent; border: 1.5px solid #1f3a2d; }
-
-footer { background: var(--paper); color: #56645c; padding: 28px 0 48px; font: 400 .66rem/1.7 var(--mono); }
-footer p { margin: 0 0 6px; }
-
-@media (max-width: 760px) { .list { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+.intro p { margin-top: 20px; max-width: 36em; color: var(--soft); }
+.list { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-bottom: clamp(80px, 11vw, 140px); }
+.list .card { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.list .card:hover { color: inherit; }
+.list img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.list .body { padding: 28px 30px 32px; display: grid; gap: 12px; justify-items: start; }
+.list h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); line-height: 1.15; }
+.list p { color: var(--soft); }
+.when { font-size: .95rem; color: var(--soft); }
+footer p + p { margin-top: 8px; } footer .wrap { font-size: .9rem; color: #a9c2b3; }
+@media (max-width: 800px) { .list { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <a class="wordmark" href="./" aria-label="WildWard home">
-    <img src="logo-shield.png" alt="" width="34" height="40">
-    <span>Wild<span class="ward">Ward</span></span>
-  </a>
-  <nav aria-label="Site"><a href="./">← Back to WildWard</a></nav>
-</header>
+<div class="bar"><header class="top wrap">
+  <a class="mark" href="./" aria-label="WildWard home"><img src="logo.png" alt="" width="240" height="281">WildWard</a>
+  <a class="hide" href="./#animals">Animals</a><a class="hide" href="./#listen">Listen</a><a class="hide" href="./#tests">Results</a><a href="articles.html">Articles</a>
+</header></div>
 
 <main>
   <section class="intro wrap" aria-labelledby="title">
-    <p class="eyebrow">Field notes</p>
-    <h1 id="title" class="display">Articles &amp; <span>research</span></h1>
-    <p>What we're learning about Southeast Asia's wildlife and the tech that could help protect it. Sourced, honest about limits, and free to share.</p>
+    <h1 id="title">Articles &amp; <span>research</span></h1>
+    <p>What we're learning about Southeast Asia's wildlife, and the technology that can help protect it.</p>
   </section>
 
   <section class="list wrap" aria-label="Articles">
     <a class="card" href="bats-and-wind.html">
       <img src="img/wind-card.jpg" alt="Aerial view of a row of wind turbines along a coastline in Ilocos Norte, Philippines" width="1400" height="863" loading="lazy">
       <div class="body">
-        <span class="tag">Article · 25 Oct 2026, corrected 30 Dec · 8 min</span>
-        <h2 class="display">Wind is coming to Asia's bat country</h2>
+        <span class="when">Article, 25 October 2026, 8 minutes</span>
+        <h2>Wind is coming to Asia's bat country</h2>
         <p>What turbines do to bats, the fixes that already work elsewhere, and why Southeast Asia doesn't have the data to use them well yet.</p>
-        <span class="more">Read the article →</span>
+        <span class="under">Read the article</span>
       </div>
     </a>
     <a class="card log" href="https://github.com/WildWard/batlab/blob/main/FINDINGS.md">
       <img src="img/research-card.jpg" alt="A hand holding a handheld ultrasound bat detector at night, its display reading 44.6 kHz" width="1400" height="937" loading="lazy">
       <div class="body">
-        <span class="tag">Research log · on GitHub</span>
-        <h2 class="display">Can a bird AI hear Asian bats?</h2>
-        <p>Every test we've run, with the numbers and the failures: 63% of species right at places the model never heard, almost nothing right on bats flying free, and the open problem of spotting species it doesn't know.</p>
-        <span class="more">Read on GitHub →</span>
+        <span class="when">Research log on GitHub</span>
+        <h2>Can a bird AI hear Asian bats?</h2>
+        <p>Sixteen tests, all in the open: how an AI that grew up on birds learned to tell Southeast Asian bats apart, what worked, and what comes next.</p>
+        <span class="under">Read on GitHub</span>
       </div>
     </a>
   </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
     <p>© 2026 WildWard · Made in the Netherlands</p>
     <p>Photos: Bangui wind farm, Ilocos Norte, by Luke Vlog Series (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); bat detector by Gilles San Martin (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>). Via Wikimedia Commons, resized.</p>
