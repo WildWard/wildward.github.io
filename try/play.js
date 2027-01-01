@@ -1,7 +1,7 @@
 // The wall of the try-it page. Every call hangs at its true pitch; it only ever moves sideways.
 "use strict";
 const $ = s => document.querySelector(s), CALLS = TRY.calls, BATS = TRY.bats, YOURS = 10;
-const calm = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(hover: none)").matches;
+const calm = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 680px)"), touch = matchMedia("(hover: none)").matches;
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const SHORT = { "Rhinolophus affinis": "Horse\u00adshoe", "Hipposideros griffini": "Griffin's", "Hipposideros gentilis": "Ander\u00adsen's", "Scotophilus kuhlii": "House bat", "Myotis horsfieldii": "Hors\u00adfield's" };   // for the narrow columns of a phone
 const nameOf = latin => BATS.find(b => b.latin === latin).name, many = (n, one, more) => n === 1 ? one : more;
@@ -89,7 +89,7 @@ function words() {
   } else {
     const by = [...G.hung].filter(([, h]) => h.by === "program"), you = [...G.hung].filter(([, h]) => h.by === "you"), off = ([i, h]) => h.bat !== CALLS[i].bat, bad = by.filter(off), mine = you.filter(off), never = BATS.filter(b => !you.some(([, h]) => h.bat === b.latin));
     score(`${by.length - bad.length} of ${by.length}`, "hung right by the program");
-    const own = mine.length ? ` You hung ${mine.length} of yours in another column than the man who recorded them, and it has learned that too.` : "", gap = never.length ? ` It never hangs anything with ${never.map(b => b.name).join(" or ")}, because you have not named one.` : "";
+    const own = mine.length ? ` You hung ${mine.length} of yours in another column than Neil Furey, who recorded them, and it has learned that too.` : "", gap = never.length ? ` It never hangs anything with ${never.map(b => b.name).join(" or ")}, because you have not named one.` : "";
     say(bad.length ? `From your ${you.length} answers it hung ${by.length - bad.length} of ${by.length} right. The ${many(bad.length, "orange one hangs", `${bad.length} orange ones hang`)} in the wrong column.` : `From your ${you.length} answers it hung all ${by.length} right.`, (own + gap + (bad.length + mine.length || you.length > YOURS ? "" : " That happens about one time in three.")).trim() || `${touch ? "Tap" : "Click"} any call to see and hear it.`);
     const next = [...mine, ...bad][0];
     go(next ? "Put one right and let it learn again" : "", () => { G.hung.delete(next[0]); G.hung.set(next[0], { bat: CALLS[next[0]].bat, by: "you" }); G.shown = next[0]; sort(); });
@@ -103,7 +103,7 @@ function show(i) {
   $("#row").hidden = $("#play").hidden = none; if (none) return;
   $("#row").src = `try/${i}_row.webp`; $("#row").alt = `The call, at about ${Math.round(c.khz)} kilohertz`;
   document.querySelectorAll(".ghost").forEach(g => { g.src = `try/${i}.webp`; });
-  if (G.phase === "sorted") { const h = G.hung.get(i); $("#title").textContent = nameOf(c.bat) + (h && h.bat !== c.bat ? `, hung with ${nameOf(h.bat)}` : ""); }
+  if (G.phase === "sorted") { const h = G.hung.get(i); const wrong = h && h.bat !== c.bat, name = b => wrong && narrow.matches ? SHORT[b].replace("\u00ad", "") : nameOf(b); $("#title").textContent = name(c.bat) + (wrong ? `, hung with ${name(h.bat)}` : ""); }
   document.querySelectorAll(".tile").forEach(e => e.classList.toggle("picked", +e.dataset.call === i));
 }
 
