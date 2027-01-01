@@ -21,7 +21,7 @@ function build() {
   $(".axis.a .ticks").innerHTML = [140, 120, 100, 80, 60, 40, 20].map(k => tick(k, "var(--head)")).join("");
   $(".axis.b").innerHTML = [120, 80, 40].map(k => tick(k, "var(--head)")).join("");
   $("#wall").insertAdjacentHTML("beforeend", BATS.map((b, k) => `<div class="col" data-bat="${k}"><div class="name"><kbd>${k + 1}</kbd><span class="long">${b.name}</span><span class="short" aria-hidden="true">${SHORT[b.latin]}</span><em>${b.latin}</em></div>
-    <div class="hang lines"><img class="ghost" alt=""></div><div class="foot2"></div><button class="pick" aria-label="Hang this call with ${b.name}"></button></div>`).join(""));
+    <div class="hang lines"><img class="ghost" alt=""></div><div class="foot2"></div><button class="pick" aria-label="Hang this call with ${b.name}, whose example is at about ${Math.round(CALLS.find(c => c.example && c.bat === b.latin).khz)} kilohertz"></button></div>`).join(""));
   $("#ids").textContent = CALLS.map(c => c.id).sort().join(", ");
 }
 const column = bat => $(`.col[data-bat="${BATS.findIndex(b => b.latin === bat)}"]`);
@@ -83,7 +83,7 @@ function words() {
     const kinds = new Set([...G.hung.values()].map(h => h.bat)).size; show(null); $("#title").textContent = `${G.rest.length} calls nobody has named`;
     score(`${YOURS} of ${YOURS}`, "calls hung by you");
     if (kinds < 2) { say("All ten hang in one column, so there is nothing to tell apart.", "Take some back and try again."); go(); }
-    else { say("Your ten hang. The program now learns from them, and from nothing else."); go(`Let it sort the other ${G.rest.length}`, sort); }
+    else { say("Your ten hang. The program now learns from them, and from nothing else."); go(`Let it sort the other ${G.rest.length}`, sort); seen($("#go")); }
   } else if (G.phase === "sorting") {
     const you = [...G.hung.values()].filter(h => h.by === "you").length; show(null); $("#title").textContent = "On their way"; go();
     score(String(G.hung.size - you), "calls for the program"); say(`It compares every call with the ${you} you have named.`);
@@ -94,9 +94,10 @@ function words() {
     say(bad.length ? `From your ${you.length} answers it hung ${by.length - bad.length} of ${by.length} right. The ${many(bad.length, "orange one hangs", `${bad.length} orange ones hang`)} in the wrong column.` : `From your ${you.length} answers it hung all ${by.length} right.`, (own + gap + (bad.length + mine.length || you.length > YOURS ? "" : " That happens about one time in three.")).trim() || narrow.matches ? "Tap a column to go through its calls." : `${touch ? "Tap" : "Click"} any call to see and hear it.`);
     const next = [...mine, ...bad][0];
     go(next ? "Put one right and let it learn again" : "", () => { G.hung.delete(next[0]); G.hung.set(next[0], { bat: CALLS[next[0]].bat, by: "you" }); G.shown = next[0]; sort(); });
-    G.shown ??= next ? next[0] : by[0][0]; show(G.shown);
+    G.shown ??= next ? next[0] : by[0][0]; show(G.shown); seen($("#go"));
   }
 }
+const seen = e => { if (!e.hidden) e.scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" }); };   // on a small phone the big button would lie below the edge
 const score = (n, what) => { $("#count").textContent = n; $("#what").textContent = what; };
 
 function show(i) {
@@ -151,6 +152,7 @@ document.addEventListener("click", e => {
   const pick = e.target.closest(".pick"), t = e.target.closest("button.tile");
   if (pick) { if (!e.detail || e.timeStamp - clicked > 300) hang(+pick.parentElement.dataset.bat); clicked = e.timeStamp; }   // the second half of a double click would hang a call nobody has seen
   else if (t) { G.shown = reached(t, e); show(G.shown); play(); }
+  if (e.detail && document.activeElement) document.activeElement.blur();   // after a click with the mouse no button keeps the focus, so the space bar plays the sound
 });
 /** On a phone the calls hang closer than a finger is wide. There the first tap takes the nearest one, and every further tap in the same column the next. */
 function reached(t, e) {
