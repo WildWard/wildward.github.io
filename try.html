@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach a program five bats: WildWard</title>
+<meta name="description" content="Hang ten bat calls where they belong, and a program sorts the other 25. Real recordings from Vietnam, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wildward.github.io/try.html">
+<meta property="og:title" content="Teach a program five bats">
+<meta property="og:description" content="Hang ten bat calls where they belong, and a program sorts the other 25. Real recordings from Vietnam.">
+<meta property="og:image" content="https://wildward.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#03140f">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+/* One wall, one scale: every picture on it has the same height and the same pitch axis, 0 to 160 kHz. So a call in the wrong column hangs at the wrong height. */
+.try { --h: clamp(230px, 46vh, 430px); --head: 4.1rem; --foot: 2rem; --tile: 38px; --amber: #ffb27a; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; align-items: end; padding: 6px 0 26px; }
+.intro h1 { font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.04; }
+.intro p { grid-column: 1; font-size: 1.15rem; line-height: 1.45; color: var(--cream); max-width: 40em; }
+.score { grid-row: 1 / 3; grid-column: 2; text-align: right; color: var(--mute); line-height: 1.25; white-space: nowrap; }
+.score b { display: block; font-size: clamp(1.9rem, 2.6vw, 2.7rem); letter-spacing: -.02em; color: var(--mint); font-variant-numeric: tabular-nums; line-height: 1.1; }
+
+.wall { position: relative; display: grid; grid-template-columns: 46px minmax(190px, 1.45fr) repeat(5, minmax(0, 1fr)); column-gap: 10px; padding: 18px clamp(12px, 1.4vw, 22px) 16px; border: 1px solid var(--edge); border-radius: 22px; background: linear-gradient(160deg, #0a2c21, #051a13); }
+.wall > * { position: relative; display: grid; grid-template-rows: var(--head) var(--h) var(--foot); min-width: 0; }
+.axis { font-size: .78rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.axis i { position: absolute; right: 6px; font-style: normal; transform: translateY(-50%); }
+.axis small { grid-row: 1; align-self: end; justify-self: end; padding: 0 6px 6px 0; font-size: .74rem; }
+.lines { background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 25%, 0 50%, 0 75%; }
+.sheet, .hang { position: relative; border-radius: 10px; background-color: rgba(3, 20, 15, .55); }
+.sheet::after, .hang::after { content: ""; position: absolute; inset: auto 0 0; height: 12.5%; border-radius: 0 0 10px 10px; border-top: 1px dashed rgba(253, 243, 227, .38); background: rgba(253, 243, 227, .045); }
+.sheet img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sheet .ears { position: absolute; z-index: 1; left: 10px; bottom: 0; height: 12.5%; display: flex; align-items: center; font-size: .78rem; color: var(--cream); }
+.sheet .head { position: absolute; z-index: 1; top: 0; bottom: 0; width: 2px; background: var(--aqua); box-shadow: 0 0 12px var(--aqua); opacity: 0; }
+.now h2 { align-self: end; font-size: 1.02rem; letter-spacing: 0; line-height: 1.25; padding-bottom: 8px; }
+
+.pick { all: unset; position: absolute; z-index: 2; inset: 0; cursor: pointer; }
+.col .name { align-self: end; padding: 0 2px 8px; line-height: 1.2; font-weight: 600; font-size: .98rem; color: var(--cream); overflow: hidden; text-wrap: balance; }
+.col .name .short { display: none; }
+.col .name em { display: block; font-weight: 400; font-size: .82rem; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.col .name kbd { display: inline-block; min-width: 1.5em; margin-right: 6px; padding: 0 .35em; text-align: center; font: 600 .78rem/1.45 var(--font); color: var(--mint); border: 1px solid var(--edge); border-radius: 5px; }
+.col:not(.open) .name kbd { display: none; }
+.col .hang { transition: box-shadow .15s, background-color .15s; }
+.col:has(.pick:hover) .hang, .col:has(.pick:focus-visible) .hang { box-shadow: inset 0 0 0 2px var(--mint); background-color: rgba(111, 227, 165, .07); }
+.col .foot2 { align-self: center; font-size: .84rem; color: var(--mute); padding-left: 2px; white-space: nowrap; }
+.tile { all: unset; position: absolute; z-index: 1; top: 0; bottom: 0; width: var(--tile); pointer-events: none; }
+.tile img { width: 100%; height: 100%; display: block; }
+.tile::after { content: ""; position: absolute; z-index: 1; left: 6px; right: 6px; bottom: 7px; height: 4px; border-radius: 4px; background: var(--mint); }
+.tile.you::after { background: var(--cream); }
+.tile.example::after { display: none; }
+.tile.wrong::after { background: var(--amber); bottom: 5px; height: 8px; left: 4px; right: 4px; }
+.tile.wrong img { visibility: hidden; }
+.tile.wrong::before { content: ""; position: absolute; inset: 0; background: var(--amber); -webkit-mask: var(--pic) 0 0 / 100% 100%; mask: var(--pic) 0 0 / 100% 100%; filter: drop-shadow(0 0 5px rgba(255, 178, 122, .8)); }
+button.tile { cursor: pointer; pointer-events: auto; }
+button.tile:hover img { filter: brightness(1.5) drop-shadow(0 0 5px var(--mint)); }
+button.tile:focus-visible { outline: 2px solid var(--aqua); outline-offset: -2px; }
+.tile.picked { background: rgba(111, 227, 165, .13); border-radius: 6px; }
+.ghost { position: absolute; top: 0; height: 100%; width: var(--tile); opacity: 0; transition: opacity .12s; }
+.col:has(.pick:hover) .ghost, .col:has(.pick:focus-visible) .ghost { opacity: .55; }
+.hang .rule { position: absolute; top: 12px; bottom: 12.5%; width: 1px; background: var(--line); }
+
+.say { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; min-height: 108px; padding: 20px 2px 8px; }
+.say p { flex: 1 1 22rem; font-size: 1.12rem; line-height: 1.45; color: var(--cream); }
+.say p small { display: block; font-size: .93rem; color: var(--mute); }
+.play { all: unset; flex: none; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--cream); color: #03251b; cursor: pointer; }
+.play svg { width: 24px; height: 24px; fill: currentColor; }
+.play:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+button.btn { font: inherit; font-weight: 700; cursor: pointer; }
+.link { all: unset; cursor: pointer; color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+.link:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.true { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px clamp(24px, 3vw, 54px); padding: clamp(44px, 6vw, 84px) 0 0; }
+.true h2 { grid-column: 1 / -1; font-size: clamp(1.5rem, 2.1vw, 2.1rem); }
+.true h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.then { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; padding: clamp(40px, 5vw, 70px) 0 clamp(56px, 7vw, 100px); }
+.then h2 { flex: 1 1 100%; font-size: clamp(1.7rem, 2.6vw, 2.7rem); }
+
+@media (max-width: 1000px) { .col .name em { display: none; } .col .name { font-size: .86rem; } .wall { column-gap: 6px; grid-template-columns: 34px minmax(140px, 1.2fr) repeat(5, minmax(0, 1fr)); } .true { grid-template-columns: 1fr; } .try { --tile: 26px; } }
+@media (max-width: 680px) {
+  .try { --h: clamp(170px, 28vh, 300px); --head: 2.5rem; --foot: 1.4rem; --tile: 22px; } .top { padding: 14px 0; } .top nav { display: none; } .brand img { width: 44px; }
+  .intro { gap: 4px 14px; padding: 0 0 12px; align-items: center; } .intro h1 { font-size: clamp(1.25rem, 6.1vw, 1.7rem); } .intro p { grid-column: 1 / -1; font-size: 1rem; line-height: 1.35; } .score { grid-row: 1; } .score b { font-size: 1.2rem; } .score span { display: none; }
+  .wall { grid-template-columns: 28px repeat(5, minmax(0, 1fr)); column-gap: 5px; row-gap: 4px; padding: 6px 8px 6px 2px; border-radius: 16px; } .axis.a, .now { --h: clamp(110px, 17vh, 180px); --head: 1.9rem; --foot: 0px; } .axis.a, .axis.b { grid-column: 1; } .now { grid-column: 2 / -1; } .axis { font-size: .7rem; } .axis i { right: 4px; } .axis small { display: none; }
+  .axis.a .ticks i:nth-child(even) { display: none; } .now h2 { font-size: .95rem; padding-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sheet .ears { font-size: .7rem; }
+  .col .name { font-size: .78rem; line-height: 1.1; padding-bottom: 5px; hyphens: manual; } .col .name kbd, .col .name .long { display: none; } .col .name .short { display: inline; } .col .foot2 { font-size: .72rem; }
+  .say { min-height: 0; padding: 12px 0 4px; gap: 10px 14px; } .say p { flex-basis: 60%; font-size: 1rem; line-height: 1.35; } .say p small { font-size: .85rem; } .play { width: 50px; height: 50px; } .say .btn { width: 100%; justify-content: center; }
+}
+@media (min-width: 681px) { .wall .axis.b { display: none; } }
+@media (prefers-reduced-motion: reduce) { .col .hang, .ghost { transition: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.550-.170.550-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0Z"/></symbol>
+</defs></svg>
+<header class="top wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="1126" height="1056"><span><b>WildWard</b><small>Guardians of the wild</small></span></a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#technology">Technology</a><a href="index.html#mission">Our mission</a><a href="index.html#research">Research</a><a href="#about">About</a></nav>
+  <a class="btn" href="https://github.com/WildWard" aria-label="GitHub"><svg class="gh"><use href="#gh"/></svg><span>GitHub</span></a>
+</header>
+
+<main class="try wrap">
+  <div class="intro">
+    <h1>Teach a program five bats</h1>
+    <div class="score" aria-live="polite"><b id="count">0 of 10</b><span id="what">calls hung by you</span></div>
+    <p id="lead">Hang ten calls where they belong. Then it sorts the other 25 by itself.</p>
+  </div>
+
+  <div class="wall" id="wall">
+    <div class="axis a" aria-hidden="true"><small>kHz</small><span class="ticks"></span></div>
+    <div class="now"><h2 id="title">This call</h2><div class="sheet lines" id="sheet"><img id="row" alt=""><span class="ears">You hear up to here</span><span class="head" id="head"></span></div><span></span></div>
+    <div class="axis b" aria-hidden="true"></div>
+  </div>
+
+  <div class="say" id="say">
+    <button class="play" id="play" aria-label="Play this call, 20 times slower"><svg viewBox="0 0 24 24"><path id="sign" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+    <p id="text" aria-live="polite"></p>
+    <button class="btn main" id="go" hidden></button>
+    <button class="link" id="back" hidden>Take the last one back</button>
+    <button class="link" id="again" hidden>Start again with other calls</button>
+  </div>
+
+  <section class="true">
+    <h2>What is real here, and what is easier than real</h2>
+    <div><h3>The bats</h3><p>35 recordings and five examples from Vietnam. You hear them 20 times slower, or you would hear nothing at all. These bats were caught and recorded up close, most of them while they were being let go, so the sound is cleaner than on a real night.</p></div>
+    <div><h3>The learning</h3><p>It happens in your browser, in the same steps as in our app, from your ten answers and nothing else. If you hang one in the wrong place, it learns that too. Nothing is sent to us.</p></div>
+    <div><h3>The choice</h3><p>We picked five bats that differ well. With the right ten names the program gets about 95% of the others. With eight bats, some of them close cousins, two names of each give about 72%. And on real evenings about half of what a recorder picks up is insects or noise.</p></div>
+  </section>
+
+  <section class="then">
+    <h2>Now with your own recordings?</h2>
+    <a class="btn main" href="https://github.com/WildWard/listen">Get Listen for Windows, free</a>
+    <a class="btn" href="mailto:wildward.org@gmail.com?subject=Recordings%20nobody%20has%20listened%20to">I have recordings nobody has listened to</a>
+  </section>
+</main>
+
+<footer class="foot" id="about"><div class="wrap">
+  <div class="maker"><img src="antal.jpg" alt="Antal Kiss" width="600" height="600" loading="lazy">
+    <p><b>Founded by Antal Kiss.</b> WildWard makes free, open-source tools for the people who protect Southeast Asia’s wildlife. It is one developer, not a company, and AI helps to write the code.</p>
+    <a class="btn" href="index.html">What we do</a></div>
+  <div class="credits">
+    <p>All bat calls on this page were recorded by Neil M. Furey (<a href="https://chirovox.org/">ChiroVox</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). We drew them as light and slowed them down. ChiroVox numbers: <span id="ids"></span>.</p>
+    <p>The program works with the numbers of Perch 2.0, a sound model by Google (Apache 2.0), and with our own measurements of each call. <a href="https://github.com/WildWard/batlab/blob/main/tools/make_try_page.py">How this page was made</a>.</p>
+  </div>
+</div></footer>
+<script src="try/calls.js"></script>
+<script src="try/learn.js"></script>
+<script src="try/play.js"></script>
+</body>
+</html>
