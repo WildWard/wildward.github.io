@@ -92,6 +92,10 @@ button.btn { font: inherit; font-weight: 700; cursor: pointer; }
   .col .name { font-size: .78rem; line-height: 1.1; padding-bottom: 5px; hyphens: manual; } .col .name kbd, .col .name .long { display: none; } .col .name .short { display: inline; } .col .foot2 { font-size: .72rem; }
   .say { min-height: 0; padding: 12px 0 4px; gap: 10px 14px; } .say p { flex-basis: 60%; font-size: 1rem; line-height: 1.35; } .say p small { font-size: .85rem; } .play { width: 50px; height: 50px; } .say .btn { width: 100%; justify-content: center; }
 }
+@media (min-width: 681px) and (max-height: 780px) {   /* a laptop with a low window: the whole game on one screen, or nobody finds the button */
+  .try { --h: clamp(180px, 37vh, 300px); --head: 3.5rem; --foot: 1.5rem; } .top { padding: 10px 0; } .brand img { width: 44px; } .intro { padding: 0 0 12px; gap: 2px 30px; } .intro h1 { font-size: 1.8rem; } .intro p { font-size: 1rem; }
+  .score b { font-size: 1.6rem; } .score span { font-size: .9rem; } .wall { padding-top: 8px; padding-bottom: 6px; border-radius: 18px; } .say { min-height: 0; padding-top: 12px; }
+}
 @media (min-width: 681px) { .wall .axis.b { display: none; } }
 @media (prefers-reduced-motion: reduce) { .col .hang, .ghost { transition: none; } }
 </style>

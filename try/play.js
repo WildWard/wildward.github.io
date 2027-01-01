@@ -75,7 +75,8 @@ function words() {
   const done = G.hung.size, last = [...G.hung].at(-1), hanging = G.phase === "hang";
   $("#back").hidden = !done || G.phase === "sorted" || G.phase === "sorting"; $("#again").hidden = G.phase !== "sorted";
   if (hanging) {
-    G.shown = G.asked[done]; show(G.shown); $("#title").textContent = "Which bat calls like this?";
+    G.shown = G.asked[done]; show(G.shown); for (const i of G.asked.slice(done + 1, done + 3)) new Image().src = `try/${i}_row.webp`;   // the next two are on their way already
+    $("#title").textContent = "Which bat calls like this?";
     score(`${done} of ${YOURS}`, "calls hung by you"); go();
     say(last ? `Hung with ${nameOf(last[1].bat)}. And this one?` : `Look at the height and the shape, then ${touch ? "tap" : "click"} the column where it belongs.`, last ? "" : "The first call in each column is the example." + (touch ? "" : " Keys 1 to 5 work too, and the space bar plays the sound."));
   } else if (G.phase === "pile") {
@@ -101,7 +102,8 @@ const score = (n, what) => { $("#count").textContent = n; $("#what").textContent
 function show(i) {
   quiet(); const c = CALLS[i], none = i === null || i === undefined;
   $("#row").hidden = $("#play").hidden = none; if (none) return;
-  $("#row").src = `try/${i}_row.webp`; $("#row").alt = `The call, at about ${Math.round(c.khz)} kilohertz`;
+  const row = $("#row"); row.onload = () => { row.style.visibility = ""; }; row.src = `try/${i}_row.webp`; row.style.visibility = row.complete ? "" : "hidden";   // with a slow connection the picture before would stay, under the new question
+  row.alt = `The call, at about ${Math.round(c.khz)} kilohertz`;
   document.querySelectorAll(".ghost").forEach(g => { g.src = `try/${i}.webp`; });
   if (G.phase === "sorted") { const h = G.hung.get(i); const wrong = h && h.bat !== c.bat, name = b => wrong && narrow.matches ? SHORT[b].replace("\u00ad", "") : nameOf(b); $("#title").textContent = name(c.bat) + (wrong ? `, hung with ${name(h.bat)}` : ""); }
   document.querySelectorAll(".tile").forEach(e => e.classList.toggle("picked", +e.dataset.call === i));
