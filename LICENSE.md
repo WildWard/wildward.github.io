@@ -28,6 +28,10 @@ The photos are not ours. Each one stays under its own Creative Commons licence, 
 
 The portrait of Antal Kiss (`antal.jpg`) has no open licence.
 
+## Bat calls on the try-it page
+
+The pictures, sounds and numbers in `try/` are made from 40 recordings by Neil M. Furey (ChiroVox, the numbers stand at the foot of `try.html`), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We cut and filtered them, slowed them down 20 times and drew them. They stay under CC BY 4.0 and not under the MIT License above.
+
 ## Screenshots of WildWard Listen
 
 `img/listen-quick-review.jpg` is shown in the README of Listen 0.5, not on this site. Its spectrogram is drawn from a CC BY 4.0 recording by Neil M. Furey (ChiroVox A005306). The calls on the home page are drawn from his recording A005135, also CC BY 4.0.
