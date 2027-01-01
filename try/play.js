@@ -91,7 +91,7 @@ function words() {
     const by = [...G.hung].filter(([, h]) => h.by === "program"), you = [...G.hung].filter(([, h]) => h.by === "you"), off = ([i, h]) => h.bat !== CALLS[i].bat, bad = by.filter(off), mine = you.filter(off), never = BATS.filter(b => !you.some(([, h]) => h.bat === b.latin));
     score(`${by.length - bad.length} of ${by.length}`, "hung right by the program");
     const own = mine.length ? ` You hung ${mine.length} of yours in another column than Neil Furey, who recorded them, and it has learned that too.` : "", gap = never.length ? ` It never hangs anything with ${never.map(b => b.name).join(" or ")}, because you have not named one.` : "";
-    say(bad.length ? `From your ${you.length} answers it hung ${by.length - bad.length} of ${by.length} right. The ${many(bad.length, "orange one hangs", `${bad.length} orange ones hang`)} in the wrong column.` : `From your ${you.length} answers it hung all ${by.length} right.`, (own + gap + (bad.length + mine.length || you.length > YOURS ? "" : " That happens about one time in three.")).trim() || `${touch ? "Tap" : "Click"} any call to see and hear it.`);
+    say(bad.length ? `From your ${you.length} answers it hung ${by.length - bad.length} of ${by.length} right. The ${many(bad.length, "orange one hangs", `${bad.length} orange ones hang`)} in the wrong column.` : `From your ${you.length} answers it hung all ${by.length} right.`, (own + gap + (bad.length + mine.length || you.length > YOURS ? "" : " That happens about one time in three.")).trim() || narrow.matches ? "Tap a column to go through its calls." : `${touch ? "Tap" : "Click"} any call to see and hear it.`);
     const next = [...mine, ...bad][0];
     go(next ? "Put one right and let it learn again" : "", () => { G.hung.delete(next[0]); G.hung.set(next[0], { bat: CALLS[next[0]].bat, by: "you" }); G.shown = next[0]; sort(); });
     G.shown ??= next ? next[0] : by[0][0]; show(G.shown);
@@ -146,10 +146,18 @@ function play() {
   (function follow() { if (G.sound !== a) return; const d = TRY.row * TRY.slower; $("#head").style.opacity = a.currentTime > 0 ? 1 : 0; $("#head").style.left = `${Math.min(100, 100 * a.currentTime / d)}%`; requestAnimationFrame(follow); })();
 }
 
+let clicked = 0;
 document.addEventListener("click", e => {
   const pick = e.target.closest(".pick"), t = e.target.closest("button.tile");
-  if (pick) hang(+pick.parentElement.dataset.bat); else if (t) { G.shown = +t.dataset.call; show(G.shown); play(); }
+  if (pick) { if (!e.detail || e.timeStamp - clicked > 300) hang(+pick.parentElement.dataset.bat); clicked = e.timeStamp; }   // the second half of a double click would hang a call nobody has seen
+  else if (t) { G.shown = reached(t, e); show(G.shown); play(); }
 });
+/** On a phone the calls hang closer than a finger is wide. There the first tap takes the nearest one, and every further tap in the same column the next. */
+function reached(t, e) {
+  const line = [...t.parentElement.querySelectorAll(".tile:not(.example)")], at = line.findIndex(x => +x.dataset.call === G.shown), off = x => { const r = x.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - e.clientX); };
+  if (!narrow.matches || !e.detail || t.classList.contains("example")) return +t.dataset.call;
+  return +(at < 0 ? line.reduce((a, b) => off(b) < off(a) ? b : a) : line[(at + 1) % line.length]).dataset.call;
+}
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   const k = +e.key - 1;
