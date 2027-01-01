@@ -136,9 +136,10 @@ function quiet() { if (G.sound) { G.sound.pause(); G.sound = null; } $("#sign").
 function play() {
   if (G.sound) return quiet();
   if (G.shown === null || $("#play").hidden) return;
-  const a = G.sound = new Audio(`try/${G.shown}.mp3`); a.onended = quiet; a.onerror = quiet;
+  const a = G.sound = new Audio(`try/${G.shown}.mp3`), over = () => { if (G.sound === a) quiet(); };   // not the next one, when this one is cut off while it loads
+  a.onended = a.onerror = over;
   $("#sign").setAttribute("d", STOP); $("#play").setAttribute("aria-label", "Stop");
-  a.play().catch(quiet);
+  a.play().catch(over);
   (function follow() { if (G.sound !== a) return; const d = TRY.row * TRY.slower; $("#head").style.opacity = a.currentTime > 0 ? 1 : 0; $("#head").style.left = `${Math.min(100, 100 * a.currentTime / d)}%`; requestAnimationFrame(follow); })();
 }
 
