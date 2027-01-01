@@ -102,7 +102,7 @@ const score = (n, what) => { $("#count").textContent = n; $("#what").textContent
 function show(i) {
   quiet(); const c = CALLS[i], none = i === null || i === undefined;
   $("#row").hidden = $("#play").hidden = none; if (none) return;
-  const row = $("#row"); row.onload = () => { row.style.visibility = ""; }; row.src = `try/${i}_row.webp`; row.style.visibility = row.complete ? "" : "hidden";   // with a slow connection the picture before would stay, under the new question
+  const row = $("#row"); row.onload = row.onerror = () => { row.style.visibility = ""; }; row.src = `try/${i}_row.webp`; row.style.visibility = row.complete ? "" : "hidden";   // with a slow connection the picture before would stay, under the new question
   row.alt = `The call, at about ${Math.round(c.khz)} kilohertz`;
   document.querySelectorAll(".ghost").forEach(g => { g.src = `try/${i}.webp`; });
   if (G.phase === "sorted") { const h = G.hung.get(i); const wrong = h && h.bat !== c.bat, name = b => wrong && narrow.matches ? SHORT[b].replace("\u00ad", "") : nameOf(b); $("#title").textContent = name(c.bat) + (wrong ? `, hung with ${name(h.bat)}` : ""); }
@@ -120,12 +120,15 @@ function back() {
   G.hung.delete([...G.hung.keys()].at(-1)); G.phase = "hang"; draw();
 }
 async function sort() {
-  $("#go").disabled = true;
+  const round = G.round, hung = G.hung.size;
+  $("#go").disabled = true; if (!G.rows) $("#text").textContent = "One moment, the numbers of the calls are still on their way.";
   try { await ready; } catch (e) { $("#text").textContent = "The numbers of the calls did not load. Please check your connection and reload the page."; $("#go").disabled = false; return; }
+  $("#go").disabled = false;
+  if (G.round !== round || G.hung.size !== hung || G.phase === "sorting") return;   // the visitor has gone on while it loaded
   const named = new Map([...G.hung].filter(([, h]) => h.by === "you").map(([i, h]) => [i, h.bat])), ask = [...G.asked, ...G.rest].filter(i => !named.has(i));
   if (G.phase === "pile") G.shown = null;   // then the first one in the wrong place is shown
   for (const [i, chance] of learn(G.rows, named, ask)) { G.hung.delete(i); G.hung.set(i, { bat: Object.keys(chance).reduce((a, b) => chance[b] > chance[a] ? b : a), by: "program" }); }
-  const round = G.round; G.phase = "sorting"; $("#go").disabled = false;
+  G.phase = "sorting";
   await new Promise(r => setTimeout(r, draw() + (calm.matches ? 0 : 450)));   // first they all hang, then the wrong ones light up
   if (G.round === round) { G.phase = "sorted"; draw(); }
 }

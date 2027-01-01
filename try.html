@@ -28,7 +28,7 @@
 .score { grid-row: 1 / 3; grid-column: 2; text-align: right; color: var(--mute); line-height: 1.25; white-space: nowrap; }
 .score b { display: block; font-size: clamp(1.9rem, 2.6vw, 2.7rem); letter-spacing: -.02em; color: var(--mint); font-variant-numeric: tabular-nums; line-height: 1.1; }
 
-.wall { position: relative; display: grid; grid-template-columns: 46px minmax(190px, 1.45fr) repeat(5, minmax(0, 1fr)); column-gap: 10px; padding: 18px clamp(12px, 1.4vw, 22px) 16px; border: 1px solid var(--edge); border-radius: 22px; background: linear-gradient(160deg, #0a2c21, #051a13); }
+.wall { forced-color-adjust: none; position: relative; display: grid; grid-template-columns: 46px minmax(190px, 1.45fr) repeat(5, minmax(0, 1fr)); column-gap: 10px; padding: 18px clamp(12px, 1.4vw, 22px) 16px; border: 1px solid var(--edge); border-radius: 22px; background: linear-gradient(160deg, #0a2c21, #051a13); }
 .wall > * { position: relative; display: grid; grid-template-rows: var(--head) var(--h) var(--foot); min-width: 0; }
 .axis { font-size: .78rem; color: var(--mute); font-variant-numeric: tabular-nums; }
 .axis i { position: absolute; right: 6px; font-style: normal; transform: translateY(-50%); }
